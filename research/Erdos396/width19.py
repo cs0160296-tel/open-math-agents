@@ -4,13 +4,12 @@ from functools import lru_cache
 from math import gcd, isqrt, prod
 from flint import fmpz
 from concurrent.futures import ProcessPoolExecutor
-import argparse, json, pathlib, time
+import argparse, json, pathlib
 
 WITNESS = 70020105129170771310930252
 CENTER = isqrt(24*WITNESS-23)
 assert CENTER*CENTER == 24*WITNESS-23
 SPLIT = [i for i in range(19) if 24*i>=23 and isqrt(24*i-23)**2==24*i-23]
-ORDER = SPLIT + [i for i in range(19) if i not in SPLIT]
 
 @lru_cache(8192)
 def factors(x):
@@ -25,20 +24,25 @@ def carries(n,p):
         q*=p
     return total
 
-def test(x,width):
-    n=(x*x+23)//24; d=Counter()
-    for i in ORDER:
-        if i>=width:continue
-        if i in SPLIT:
+def test(x,width,shift=0):
+    base=(x*x+23)//24
+    n=base+shift
+    demand=Counter()
+    indices=range(-shift,width-shift)
+    split=[i for i in SPLIT if i in indices]
+    order=split+[i for i in indices if i not in split]
+    for i in order:
+        if i in split:
             s=isqrt(24*i-23)
             row=factors(x-s)+factors(x+s)
             row.subtract({2:3,3:1})
-        else:row=factors(n-i)
+        else:
+            row=factors(base-i)
         for p,e in row.items():
             assert e>=0
             if not e:continue
-            d[p]+=e
-            if d[p]>carries(n,p):return False
+            demand[p]+=e
+            if demand[p]>carries(n,p):return False
     return True
 
 def block(lo):
