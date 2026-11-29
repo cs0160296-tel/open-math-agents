@@ -1,13 +1,13 @@
 {
-  "completed_prefix_blocks": 3201,
-  "first_unchecked_block_index": 3201,
-  "candidates_checked": 6402000,
+  "completed_prefix_blocks": 11607,
+  "first_unchecked_block_index": 11607,
+  "candidates_checked": 23214000,
   "root_interval_half_open": [
-    40993679220000,
-    40993698426000
+    40993654002000,
+    40993723644000
   ],
   "witnesses": [],
-  "receipt_hash_in_block_order": "87cf96613016b27571d80b56151bdd72e24605f9b4a65ec60a3176bfa15ef79f",
+  "receipt_hash_in_block_order": "be7beaf401ded1658281bcead6283e80ed4c82c17fc88e2fdf66382832f4c130",
   "script": "width19.py",
-  "replay": "python width19.py replay.jsonl --blocks 3201"
+  "replay": "python width19.py replay.jsonl --blocks 11607"
 }
