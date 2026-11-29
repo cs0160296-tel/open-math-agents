@@ -1,6 +1,7 @@
 #include <algorithm>
 #include <array>
 #include <cstdint>
+#include <limits>
 #include <vector>
 
 // FLINT's deterministic primality test for a native word.
@@ -39,21 +40,36 @@ std::vector<Word> primes() {
 extern "C" std::size_t candidate_roots(Word lo, Word* output) {
     static const auto small_primes = primes();
     constexpr std::array<Word, 7> square_roots{1, 5, 7, 11, 13, 17, 19};
-    constexpr Word segment_size = block_width + 2 * padding;
+    // Admissible roots and split offsets have odd square roots, so their
+    // sum and difference always belong to the even part of the segment.
+    const Word base = (lo & ~Word{1}) - (padding + 1);
+    constexpr Word segment_size = block_width / 2 + padding + 2;
+    constexpr Word untested = std::numeric_limits<Word>::max();
     std::array<Word, segment_size> remainder, obstruction;
     if (lo < 30 || lo >= (Word{1} << 60)) return 0;
-    const Word base = lo - padding;
-    for (Word k = 0; k < segment_size; ++k) remainder[k] = base + k;
+    for (Word k = 0; k < segment_size; ++k) {
+        Word value = base + 2*k;
+        while (value % 2 == 0) value /= 2;
+        remainder[k] = value;
+    }
     for (Word p : small_primes) {
-        const Word first_offset = (p - base % p) % p;
-        for (Word k = first_offset; k < segment_size; k += p) {
+        if (p == 2) continue;
+        Word first = (p - base % p) % p;
+        if (first % 2 != 0) first += p;
+        for (Word k = first / 2; k < segment_size; k += p) {
             do remainder[k] /= p; while (remainder[k] % p == 0);
         }
     }
-    for (Word k = 0; k < segment_size; ++k) {
-        const Word product = remainder[k];
-        obstruction[k] = product > 3 && n_is_prime(product) ? product : 0;
-    }
+    obstruction.fill(untested);
+    const auto rejecting_prime = [&](Word even_value, Wide n) {
+        const Word k = (even_value - base) / 2;
+        if (obstruction[k] == untested) {
+            const Word value = remainder[k];
+            obstruction[k] = value > 3 && n_is_prime(value) ? value : 0;
+        }
+        const Word prime = obstruction[k];
+        return prime != 0 && !has_carry(n, prime);
+    };
 
     std::size_t count = 0;
     for (Word x = lo; x < lo + block_width; ++x) {
@@ -61,10 +77,7 @@ extern "C" std::size_t candidate_roots(Word lo, Word* output) {
         const Wide n = (Wide{x} * x + 23) / 24;
         bool rejected = false;
         for (Word s : square_roots) {
-            const Word left_prime = obstruction[x - base - s];
-            const Word right_prime = obstruction[x - base + s];
-            if ((left_prime && !has_carry(n, left_prime)) ||
-                (right_prime && !has_carry(n, right_prime))) {
+            if (rejecting_prime(x - s, n) || rejecting_prime(x + s, n)) {
                 rejected = true;
                 break;
             }
