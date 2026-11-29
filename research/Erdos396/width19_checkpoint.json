@@ -1,10 +1,10 @@
 {
-  "completed_prefix_blocks": 18499,
-  "first_unchecked_block_index": 18499,
-  "candidates_checked": 36998000,
+  "completed_prefix_blocks": 88856,
+  "first_unchecked_block_index": 88856,
+  "candidates_checked": 177712000,
   "root_interval_half_open": [
-    40993633326000,
-    40993744320000
+    40993422252000,
+    40993955388000
   ],
   "witnesses": [],
   "script": "width19.py",
@@ -18,9 +18,29 @@
     },
     {
       "start_block": 15607,
-      "stop_block_exclusive": 18499,
-      "receipt_sha256": "653fb5e45400e2ca427f0e011c252f177198bd6c6701c04090f295a9e8c2f9dd"
+      "stop_block_exclusive": 24332,
+      "receipt_sha256": "339aa23c7c7d733f94cbf78433024eb772332883dd89bbdbdfb4701f996b3cd6"
+    },
+    {
+      "start_block": 24332,
+      "stop_block_exclusive": 44332,
+      "receipt_sha256": "a4a3644864c8bb024b4e493b631465e9e012f4923abd8c88a675262a40937439"
+    },
+    {
+      "start_block": 44332,
+      "stop_block_exclusive": 64332,
+      "receipt_sha256": "e65820ea514738426228f4b845d1bfb913656b1a9dfba5b09403f527d4090821"
+    },
+    {
+      "start_block": 64332,
+      "stop_block_exclusive": 84332,
+      "receipt_sha256": "ce235b4c7da3b2967151ac10555de578e476f0e2b11df00a39ea6534701694b0"
+    },
+    {
+      "start_block": 84332,
+      "stop_block_exclusive": 88856,
+      "receipt_sha256": "97dc3e0c19daafba2dce2edaeec4f33880dde85a5d92a773a89046da89a95e8d"
     }
   ],
-  "replay": "python width19.py replay.jsonl --blocks 18499"
+  "replay": "python width19.py replay.jsonl --blocks 88856"
 }
