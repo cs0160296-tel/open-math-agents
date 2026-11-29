@@ -1,10 +1,10 @@
 {
-  "completed_prefix_blocks": 284332,
-  "first_unchecked_block_index": 284332,
-  "candidates_checked": 568664000,
+  "completed_prefix_blocks": 541768,
+  "first_unchecked_block_index": 541768,
+  "candidates_checked": 1083536000,
   "root_interval_half_open": [
-    40992835824000,
-    40994541816000
+    40992063516000,
+    40995314124000
   ],
   "witnesses": [],
   "script": "width19.py",
@@ -85,7 +85,72 @@
       "start_block": 264332,
       "stop_block_exclusive": 284332,
       "receipt_sha256": "6b26c225e5e06a7e0ca9822d428abe5855e3dc74c7e992f9a2512a0efa59b14b"
+    },
+    {
+      "start_block": 284332,
+      "stop_block_exclusive": 304332,
+      "receipt_sha256": "13f59e4eb92b47e0420eebf05c84d83f07d25b576dbd2ca12e00a43c5e9775b1"
+    },
+    {
+      "start_block": 304332,
+      "stop_block_exclusive": 324332,
+      "receipt_sha256": "ec196531f9cdaa69e873db43039f119ac91c567bb6390a4063dbc372e474cc2a"
+    },
+    {
+      "start_block": 324332,
+      "stop_block_exclusive": 344332,
+      "receipt_sha256": "c94f7c16714a1701e1e4ba0bc3e77fdfdcbe53f16f0d6645f1d7048f6bdf7bde"
+    },
+    {
+      "start_block": 344332,
+      "stop_block_exclusive": 364332,
+      "receipt_sha256": "c7280bd5919a3f7aa8cf46ac81d70fc536b749dc1b6625ae13c02e53146a48d6"
+    },
+    {
+      "start_block": 364332,
+      "stop_block_exclusive": 384332,
+      "receipt_sha256": "6bc690c31c7e847b654252a52fc9ad7a9dae70bb5371ae1a4ef13c50fda6a387"
+    },
+    {
+      "start_block": 384332,
+      "stop_block_exclusive": 404332,
+      "receipt_sha256": "a9e418a9a6fa1cda644edb2a18133ef88d1646de0ddd67e7cbd000bb80c82d5d"
+    },
+    {
+      "start_block": 404332,
+      "stop_block_exclusive": 424332,
+      "receipt_sha256": "245e7f425834549a68adf3096deab3bc4aa28ca307df7ffcf8e4fbe551336d26"
+    },
+    {
+      "start_block": 424332,
+      "stop_block_exclusive": 444332,
+      "receipt_sha256": "8b8531f4cd490db8c0fbc41b30f44489a6c95a86fc59fc7b1aa78a7750cda6ed"
+    },
+    {
+      "start_block": 444332,
+      "stop_block_exclusive": 464332,
+      "receipt_sha256": "16ba5d2d07e090075a5d3709440041a4754debedd942d2e3cb1f3f43dceeef52"
+    },
+    {
+      "start_block": 464332,
+      "stop_block_exclusive": 484332,
+      "receipt_sha256": "3169f4bc9bcef75f17ecd2d90e38e62b04306fb349681b41aeedd565c80a5ce8"
+    },
+    {
+      "start_block": 484332,
+      "stop_block_exclusive": 504332,
+      "receipt_sha256": "0992f6dd010704e48c02bd590af3a1e729d306d9004226f80034262c0257e81b"
+    },
+    {
+      "start_block": 504332,
+      "stop_block_exclusive": 524332,
+      "receipt_sha256": "7d9a08a1acbedd3c28a25ba632172b2da285c2df7cf66a804dd8c793efa06ccf"
+    },
+    {
+      "start_block": 524332,
+      "stop_block_exclusive": 541768,
+      "receipt_sha256": "2b8a9bc9545c032fb47f766fa01b8b85614e28b0e737df76bcddf08eea4b41fb"
     }
   ],
-  "replay": "python width19.py replay.jsonl --blocks 284332"
+  "replay": "python width19.py replay.jsonl --blocks 541768"
 }
