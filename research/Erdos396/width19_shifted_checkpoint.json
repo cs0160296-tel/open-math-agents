@@ -1,0 +1,30 @@
+{
+  "shifts": [
+    -1,
+    1,
+    2
+  ],
+  "completed_prefix_blocks": 24200,
+  "first_unchecked_block_index": 24200,
+  "candidates_checked_per_shift": 48400000,
+  "candidates_checked": 145200000,
+  "root_interval_half_open": [
+    40993616220000,
+    40993761420000
+  ],
+  "witnesses": [],
+  "receipts": [
+    {
+      "start_block": 0,
+      "stop_block_exclusive": 20000,
+      "receipt_sha256": "89910e0e9089f7555498af4fecb08ab04800ea2def538661a4307baee4886fd8"
+    },
+    {
+      "start_block": 20000,
+      "stop_block_exclusive": 24200,
+      "receipt_sha256": "9c0470bb28d1a402dd29f4f88ca42a1bf6600614b963f98c9df6cbaea31c3c4a"
+    }
+  ],
+  "script": "width19_shifted.py",
+  "replay": "python width19_shifted.py replay.jsonl split_prefilter.so --start-block 0 --blocks 24200"
+}
