@@ -1,13 +1,26 @@
 {
-  "completed_prefix_blocks": 11607,
-  "first_unchecked_block_index": 11607,
-  "candidates_checked": 23214000,
+  "completed_prefix_blocks": 18499,
+  "first_unchecked_block_index": 18499,
+  "candidates_checked": 36998000,
   "root_interval_half_open": [
-    40993654002000,
-    40993723644000
+    40993633326000,
+    40993744320000
   ],
   "witnesses": [],
-  "receipt_hash_in_block_order": "be7beaf401ded1658281bcead6283e80ed4c82c17fc88e2fdf66382832f4c130",
   "script": "width19.py",
-  "replay": "python width19.py replay.jsonl --blocks 11607"
+  "base_checkpoint_commit": "630dc6c542bcd30be6c134b456638c06772877c5",
+  "existing_prefix_blocks": 11607,
+  "additional_receipts": [
+    {
+      "start_block": 11607,
+      "stop_block_exclusive": 15607,
+      "receipt_sha256": "f9b8510af29f1bbe31eb37ac2cc28ae941c2cc9a9148389f0c62e9fe3d6e1acb"
+    },
+    {
+      "start_block": 15607,
+      "stop_block_exclusive": 18499,
+      "receipt_sha256": "653fb5e45400e2ca427f0e011c252f177198bd6c6701c04090f295a9e8c2f9dd"
+    }
+  ],
+  "replay": "python width19.py replay.jsonl --blocks 18499"
 }
