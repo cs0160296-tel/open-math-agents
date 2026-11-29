@@ -120,6 +120,7 @@ private theorem mem_shiftedMultiples {X i q n : ℕ} (hX : n < X) (hi : i < n)
   rw [Nat.sub_add_cancel hk0]
   omega
 
+/-- The telescoping square count adapts @physbuzz's moving-cutoff reduction. -/
 private theorem square_step (X j : ℕ) (hj : 0 < j) :
     X/(j+1) + X/(j+1)^2 ≤ X/j := by
   apply (Nat.le_div_iff_mul_le hj).mpr
