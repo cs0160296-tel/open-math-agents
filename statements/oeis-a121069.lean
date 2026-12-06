@@ -1,4 +1,7 @@
-import Mathlib
+import Mathlib.Algebra.BigOperators.Group.Finset.Defs
+import Mathlib.Data.Finset.Range
+import Mathlib.Data.Nat.Nth
+import Mathlib.Data.Nat.Prime.Defs
 
 /-!
 # OEIS A121069: Jumping champions greater than 1
